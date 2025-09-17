@@ -1,0 +1,27 @@
+﻿@model IEnumerable<prj2.Models.NguoiDung>
+
+@{
+    ViewBag.Title = "Danh sách người dùng";
+}
+
+<h2>Danh sách người dùng</h2>
+
+<p>Xin chào, @Session["TenDangNhap"]</p>
+<p><a href="@Url.Action("Logout", "Account")">Đăng xuất</a></p>
+
+<table class="table">
+    <tr>
+        <th>Mã ND</th>
+        <th>Tên đăng nhập</th>
+        <th>Vai trò</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.MaND</td>
+            <td>@item.TenDangNhap</td>
+            <td>@item.VaiTro</td>
+        </tr>
+    }
+</table>
